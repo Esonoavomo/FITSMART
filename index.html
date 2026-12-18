@@ -1,0 +1,218 @@
+¡Excelente! ¡Ya estás en el editor correcto! Ahora vamos a construir FITSMART.
+
+No salgas de esta pantalla.
+
+* Toca la zona negra donde aparece el número 1.
+* Copia el código completo que te dejo abajo.
+* Pégalo en el editor.
+* Después pulsa Confirmación, arriba a la derecha.
+
+Este primer prototipo tendrá diseño profesional, perfil de usuario, creación inteligente de entrenamientos, seguimiento de actividad y estadísticas.
+
+Código completo de FITSMART — versión 1.0
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101714">
+<title>FITSMART | Fitness inteligente</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101714;color:#f5f7f5;font-family:Arial,sans-serif}
+header{padding:25px 20px;background:#17231c;border-bottom:1px solid #29382e}
+.logo{font-size:27px;font-weight:900;color:#8df0a5}
+header p{color:#aab8ae;font-size:13px}
+main{max-width:850px;margin:auto;padding:20px}
+h2{font-size:23px}
+.card{background:#1b2820;border:1px solid #304136;border-radius:17px;padding:19px;margin:17px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:#26362b;padding:15px;border-radius:12px}
+.stat strong{display:block;font-size:25px;color:#8df0a5}
+label{display:block;margin:13px 0 6px;color:#b9c9bd;font-size:14px}
+input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #435548;background:#111b14;color:white;font-size:16px}
+button{background:#8df0a5;color:#102017;border:0;border-radius:10px;padding:14px;font-weight:bold;font-size:15px;cursor:pointer;width:100%;margin-top:13px}
+.secondary{background:#304237;color:white}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:15px 0}
+nav button{font-size:12px;padding:12px 3px;background:#26362b;color:white}
+nav button.active{background:#8df0a5;color:#102017}
+.page{display:none}
+.page.active{display:block}
+.exercise{padding:12px;background:#26362b;border-radius:10px;margin:9px 0}
+.exercise small{color:#aab8ae}
+.progress{height:10px;background:#34443a;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:#8df0a5;width:0%;transition:.3s}
+.result{line-height:1.6;color:#e3eee6}
+footer{text-align:center;color:#839488;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">FITSMART ⚡</div>
+ <p>Tu cuerpo. Tus objetivos. Tu inteligencia.</p>
+</header>
+<main>
+ <section class="card">
+  <h2>¡Bienvenido a FITSMART!</h2>
+  <p>Tu plataforma inteligente de entrenamiento, bienestar y progreso físico.</p>
+  <div class="grid">
+   <div class="stat"><strong id="days">0</strong><small>Días activos</small></div>
+   <div class="stat"><strong id="done">0</strong><small>Ejercicios completados</small></div>
+  </div>
+ </section>
+ <nav>
+  <button class="active" onclick="show('home',this)">Inicio</button>
+  <button onclick="show('profile',this)">Mi perfil</button>
+  <button onclick="show('training',this)">Entrenar</button>
+  <button onclick="show('progress',this)">Progreso</button>
+ </nav>
+ <section id="home" class="page active">
+  <h2>Tu panel de control</h2>
+  <div class="card">
+   <h3>Entrenamiento personalizado</h3>
+   <p>FITSMART adapta las recomendaciones a tu nivel, objetivos y disponibilidad.</p>
+   <button onclick="show('profile',document.querySelectorAll('nav button')[1])">Crear mi perfil</button>
+  </div>
+  <div class="card">
+   <h3>Áreas de bienestar</h3>
+   <div class="exercise">💪 Desarrollo muscular</div>
+   <div class="exercise">🏃 Resistencia cardiovascular</div>
+   <div class="exercise">🧘 Flexibilidad y movilidad</div>
+   <div class="exercise">🥗 Nutrición equilibrada</div>
+   <div class="exercise">😴 Descanso y recuperación</div>
+  </div>
+ </section>
+ <section id="profile" class="page">
+  <h2>Mi perfil físico</h2>
+  <div class="card">
+   <label>Nombre</label>
+   <input id="name" placeholder="Tu nombre">
+   <label>Edad</label>
+   <input id="age" type="number" placeholder="Ej. 22">
+   <label>Peso (kg)</label>
+   <input id="weight" type="number" placeholder="Ej. 70">
+   <label>Altura (cm)</label>
+   <input id="height" type="number" placeholder="Ej. 175">
+   <label>Objetivo principal</label>
+   <select id="goal">
+    <option value="muscle">Ganar masa muscular</option>
+    <option value="lose">Mejorar composición corporal</option>
+    <option value="fitness">Mejorar condición física</option>
+    <option value="strength">Aumentar fuerza</option>
+   </select>
+   <label>Nivel de experiencia</label>
+   <select id="level">
+    <option value="Principiante">Principiante</option>
+    <option value="Intermedio">Intermedio</option>
+    <option value="Avanzado">Avanzado</option>
+   </select>
+   <label>Días disponibles por semana</label>
+   <select id="frequency">
+    <option value="2">2 días</option>
+    <option value="3" selected>3 días</option>
+    <option value="4">4 días</option>
+    <option value="5">5 días</option>
+   </select>
+   <button onclick="saveProfile()">Guardar perfil</button>
+   <p id="profileMessage"></p>
+  </div>
+ </section>
+ <section id="training" class="page">
+  <h2>Entrenamiento inteligente</h2>
+  <div class="card">
+   <p>Genera una rutina según tu perfil y objetivos.</p>
+   <label>Tipo de entrenamiento</label>
+   <select id="type">
+    <option value="full">Cuerpo completo</option>
+    <option value="upper">Tren superior</option>
+    <option value="lower">Tren inferior</option>
+    <option value="cardio">Cardio y resistencia</option>
+    <option value="mobility">Movilidad y flexibilidad</option>
+   </select>
+   <label>Duración</label>
+   <select id="duration">
+    <option value="15">15 minutos</option>
+    <option value="30" selected>30 minutos</option>
+    <option value="45">45 minutos</option>
+   </select>
+   <button onclick="generate()">Generar entrenamiento</button>
+  </div>
+  <div id="workoutResult"></div>
+ </section>
+ <section id="progress" class="page">
+  <h2>Mi progreso</h2>
+  <div class="card">
+   <div class="grid">
+    <div class="stat"><strong id="total">0</strong><small>Ejercicios realizados</small></div>
+    <div class="stat"><strong id="minutes">0</strong><small>Minutos entrenados</small></div>
+   </div>
+   <h3>Actividad completada</h3>
+   <div class="progress"><div id="bar"></div></div>
+   <p id="percent">0% del objetivo semanal</p>
+   <button class="secondary" onclick="resetProgress()">Reiniciar estadísticas</button>
+  </div>
+ </section>
+</main>
+<footer>FITSMART © 2026 · Fitness inteligente para todos</footer>
+<script>
+const $=id=>document.getElementById(id);
+let stats=JSON.parse(localStorage.getItem('fitstats')||'{"done":0,"minutes":0,"days":0}');
+let profile=JSON.parse(localStorage.getItem('fitprofile')||'null');
+function update(){
+ $('done').textContent=stats.done;
+ $('days').textContent=stats.days;
+ $('total').textContent=stats.done;
+ $('minutes').textContent=stats.minutes;
+ let p=Math.min(100,Math.round(stats.done/15*100));
+ $('bar').style.width=p+'%';
+ $('percent').textContent=p+'% del objetivo semanal';
+}
+function show(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
+function saveProfile(){
+ let p={name:$('name').value,age:$('age').value,weight:$('weight').value,height:$('height').value,goal:$('goal').value,level:$('level').value,frequency:$('frequency').value};
+ if(!p.name||!p.age||!p.weight||!p.height){alert('Completa los datos principales');return}
+ localStorage.setItem('fitprofile',JSON.stringify(p));
+ profile=p;
+ $('profileMessage').textContent='✓ Perfil guardado correctamente.';
+}
+if(profile){
+ ['name','age','weight','height','goal','level','frequency'].forEach(k=>{if(profile[k])$(k).value=profile[k]});
+}
+const exercises={
+ full:['Sentadillas','Flexiones adaptadas','Puente de glúteos','Plancha','Marcha en el sitio'],
+ upper:['Flexiones adaptadas','Flexiones contra la pared','Plancha de rodillas','Rotaciones de brazos'],
+ lower:['Sentadillas','Zancadas asistidas','Puente de glúteos','Elevación de talones'],
+ cardio:['Marcha rápida en el sitio','Jumping jacks de bajo impacto','Paso lateral','Rodillas elevadas suaves'],
+ mobility:['Movilidad de hombros','Gato-vaca','Estiramiento de piernas suave','Movilidad de cadera']
+};
+function generate(){
+ let list=exercises[$('type').value];
+ let duration=Number($('duration').value);
+ let time=Math.max(2,Math.floor(duration/list.length));
+ $('workoutResult').innerHTML='<div class="card"><h3>Tu rutina FITSMART</h3><p class="result">Duración: '+duration+' minutos · Nivel: '+(profile?.level||'Principiante')+'</p>'+
+ list.map((e,i)=>'<div class="exercise"><b>'+e+'</b><br><small>'+time+' minutos · Realiza el movimiento de forma controlada</small><br><button onclick="complete(this,'+time+')">✓ Completar ejercicio</button></div>').join('')+
+ '<p class="result">Recuerda calentar antes y detenerte si sientes dolor.</p></div>';
+}
+function complete(btn,time){
+ if(btn.disabled)return;
+ btn.disabled=true;btn.textContent='✓ Completado';
+ stats.done++;stats.minutes+=time;
+ if(stats.done===1||stats.done%5===0)stats.days++;
+ localStorage.setItem('fitstats',JSON.stringify(stats));update();
+}
+function resetProgress(){
+ if(confirm('¿Quieres reiniciar tus estadísticas?')){
+ stats={done:0,minutes:0,days:0};
+ localStorage.setItem('fitstats',JSON.stringify(stats));update();
+ }
+}
+update();
+</script>
+</body>
+</html>
