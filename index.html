@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101714">
 <title>FITSMART | Fitness inteligente</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101714;color:#f5f7f5;font-family:Arial,sans-serif}
@@ -21,25 +22,33 @@ h2{font-size:23px}
 label{display:block;margin:13px 0 6px;color:#b9c9bd;font-size:14px}
 input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #435548;background:#111b14;color:white;font-size:16px}
 button{background:#8df0a5;color:#102017;border:0;border-radius:10px;padding:14px;font-weight:bold;font-size:15px;cursor:pointer;width:100%;margin-top:13px}
+button:disabled{opacity:.5;cursor:not-allowed}
 .secondary{background:#304237;color:white}
 nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:15px 0}
 nav button{font-size:12px;padding:12px 3px;background:#26362b;color:white}
 nav button.active{background:#8df0a5;color:#102017}
 .page{display:none}
 .page.active{display:block}
-.exercise{padding:12px;background:#26362b;border-radius:10px;margin:9px 0}
+.exercise{padding:16px;background:#26362b;border-radius:12px;margin:14px 0}
+.exercise img{width:100%;max-height:250px;object-fit:contain;background:#fff;border-radius:10px;margin:10px 0}
+.exercise li{margin:9px 0;line-height:1.5}
 .exercise small{color:#aab8ae}
 .progress{height:10px;background:#34443a;border-radius:20px;overflow:hidden}
 .progress div{height:100%;background:#8df0a5;width:0%;transition:.3s}
 .result{line-height:1.6;color:#e3eee6}
+.timer{background:#111b14;border:1px solid #435548;border-radius:13px;padding:15px;text-align:center;margin-top:12px}
+.timer-number{font-size:42px;font-weight:bold;color:#8df0a5}
+.timer-status{color:#aab8ae}
 footer{text-align:center;color:#839488;font-size:12px;padding:25px}
 </style>
 </head>
+
 <body>
 <header>
  <div class="logo">FITSMART ⚡</div>
  <p>Tu cuerpo. Tus objetivos. Tu inteligencia.</p>
 </header>
+
 <main>
  <section class="card">
   <h2>¡Bienvenido a FITSMART!</h2>
@@ -49,12 +58,14 @@ footer{text-align:center;color:#839488;font-size:12px;padding:25px}
    <div class="stat"><strong id="done">0</strong><small>Ejercicios completados</small></div>
   </div>
  </section>
+
  <nav>
   <button class="active" onclick="show('home',this)">Inicio</button>
   <button onclick="show('profile',this)">Mi perfil</button>
   <button onclick="show('training',this)">Entrenar</button>
   <button onclick="show('progress',this)">Progreso</button>
  </nav>
+
  <section id="home" class="page active">
   <h2>Tu panel de control</h2>
   <div class="card">
@@ -71,6 +82,7 @@ footer{text-align:center;color:#839488;font-size:12px;padding:25px}
    <div class="exercise">😴 Descanso y recuperación</div>
   </div>
  </section>
+
  <section id="profile" class="page">
   <h2>Mi perfil físico</h2>
   <div class="card">
@@ -82,6 +94,7 @@ footer{text-align:center;color:#839488;font-size:12px;padding:25px}
    <input id="weight" type="number" placeholder="Ej. 70">
    <label>Altura (cm)</label>
    <input id="height" type="number" placeholder="Ej. 175">
+
    <label>Objetivo principal</label>
    <select id="goal">
     <option value="muscle">Ganar masa muscular</option>
@@ -89,12 +102,14 @@ footer{text-align:center;color:#839488;font-size:12px;padding:25px}
     <option value="fitness">Mejorar condición física</option>
     <option value="strength">Aumentar fuerza</option>
    </select>
+
    <label>Nivel de experiencia</label>
    <select id="level">
     <option value="Principiante">Principiante</option>
     <option value="Intermedio">Intermedio</option>
     <option value="Avanzado">Avanzado</option>
    </select>
+
    <label>Días disponibles por semana</label>
    <select id="frequency">
     <option value="2">2 días</option>
@@ -102,14 +117,18 @@ footer{text-align:center;color:#839488;font-size:12px;padding:25px}
     <option value="4">4 días</option>
     <option value="5">5 días</option>
    </select>
+
    <button onclick="saveProfile()">Guardar perfil</button>
    <p id="profileMessage"></p>
   </div>
  </section>
+
  <section id="training" class="page">
   <h2>Entrenamiento inteligente</h2>
+
   <div class="card">
    <p>Genera una rutina según tu perfil y objetivos.</p>
+
    <label>Tipo de entrenamiento</label>
    <select id="type">
     <option value="full">Cuerpo completo</option>
@@ -118,16 +137,35 @@ footer{text-align:center;color:#839488;font-size:12px;padding:25px}
     <option value="cardio">Cardio y resistencia</option>
     <option value="mobility">Movilidad y flexibilidad</option>
    </select>
+
    <label>Duración</label>
    <select id="duration">
     <option value="15">15 minutos</option>
     <option value="30" selected>30 minutos</option>
     <option value="45">45 minutos</option>
    </select>
+
+   <label>Número de series</label>
+   <select id="series">
+    <option value="2">2 series</option>
+    <option value="3" selected>3 series</option>
+    <option value="4">4 series</option>
+   </select>
+
+   <label>Tiempo de descanso</label>
+   <select id="rest">
+    <option value="30">30 segundos</option>
+    <option value="45" selected>45 segundos</option>
+    <option value="60">60 segundos</option>
+    <option value="90">90 segundos</option>
+   </select>
+
    <button onclick="generate()">Generar entrenamiento</button>
   </div>
+
   <div id="workoutResult"></div>
  </section>
+
  <section id="progress" class="page">
   <h2>Mi progreso</h2>
   <div class="card">
@@ -142,17 +180,25 @@ footer{text-align:center;color:#839488;font-size:12px;padding:25px}
   </div>
  </section>
 </main>
+
 <footer>FITSMART © 2026 · Fitness inteligente para todos</footer>
+
 <script>
 const $=id=>document.getElementById(id);
+
 let stats=JSON.parse(localStorage.getItem('fitstats')||'{"done":0,"minutes":0,"days":0}');
 let profile=JSON.parse(localStorage.getItem('fitprofile')||'null');
+
+let timerInterval=null;
+let timerRemaining=0;
+let timerRunning=false;
 
 function update(){
  $('done').textContent=stats.done;
  $('days').textContent=stats.days;
  $('total').textContent=stats.done;
  $('minutes').textContent=stats.minutes;
+
  let p=Math.min(100,Math.round(stats.done/15*100));
  $('bar').style.width=p+'%';
  $('percent').textContent=p+'% del objetivo semanal';
@@ -161,20 +207,36 @@ function update(){
 function show(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  $(id).classList.add('active');
+
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
  btn.classList.add('active');
 }
 
 function saveProfile(){
- let p={name:$('name').value,age:$('age').value,weight:$('weight').value,height:$('height').value,goal:$('goal').value,level:$('level').value,frequency:$('frequency').value};
- if(!p.name||!p.age||!p.weight||!p.height){alert('Completa los datos principales');return}
+ let p={
+  name:$('name').value,
+  age:$('age').value,
+  weight:$('weight').value,
+  height:$('height').value,
+  goal:$('goal').value,
+  level:$('level').value,
+  frequency:$('frequency').value
+ };
+
+ if(!p.name||!p.age||!p.weight||!p.height){
+  alert('Completa los datos principales');
+  return;
+ }
+
  localStorage.setItem('fitprofile',JSON.stringify(p));
  profile=p;
  $('profileMessage').textContent='✓ Perfil guardado correctamente.';
 }
 
 if(profile){
- ['name','age','weight','height','goal','level','frequency'].forEach(k=>{if(profile[k])$(k).value=profile[k]});
+ ['name','age','weight','height','goal','level','frequency'].forEach(k=>{
+  if(profile[k])$(k).value=profile[k];
+ });
 }
 
 const exercises={
@@ -185,22 +247,233 @@ const exercises={
  mobility:['Movilidad de hombros','Gato-vaca','Estiramiento de piernas suave','Movilidad de cadera']
 };
 
+const details={
+ 'Sentadillas':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Squatting.jpg',
+  muscles:'Cuádriceps y glúteos',
+  reps:12,
+  steps:['Coloca los pies a la anchura de los hombros.','Mantén la espalda recta.','Flexiona las rodillas y lleva la cadera hacia atrás.','Baja de forma controlada y vuelve a subir.'],
+  tips:'Mantén los talones apoyados y evita que las rodillas se hundan hacia dentro.'
+ },
+ 'Flexiones adaptadas':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Push-up.jpg',
+  muscles:'Pecho, hombros y tríceps',
+  reps:8,
+  steps:['Coloca las manos en el suelo.','Mantén el cuerpo alineado.','Flexiona los codos lentamente.','Empuja el suelo para volver a la posición inicial.'],
+  tips:'Si eres principiante, apoya las rodillas en el suelo.'
+ },
+ 'Puente de glúteos':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Glute_bridge.jpg',
+  muscles:'Glúteos y zona abdominal',
+  reps:12,
+  steps:['Túmbate boca arriba con las rodillas flexionadas.','Apoya los pies en el suelo.','Eleva la pelvis lentamente.','Baja de forma controlada.'],
+  tips:'Evita arquear excesivamente la espalda.'
+ },
+ 'Plancha':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Plank.jpg',
+  muscles:'Abdominales y zona central',
+  reps:1,
+  steps:['Apoya los antebrazos en el suelo.','Extiende las piernas.','Mantén el cuerpo recto.','Contrae el abdomen y respira normalmente.'],
+  tips:'No levantes demasiado la cadera ni dejes caer la zona lumbar.'
+ },
+ 'Marcha en el sitio':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Marching_in_place.jpg',
+  muscles:'Piernas y sistema cardiovascular',
+  reps:30,
+  steps:['Colócate de pie.','Eleva una rodilla.','Alterna las piernas.','Mantén un ritmo cómodo.'],
+  tips:'Utiliza un ritmo que te permita respirar con normalidad.'
+ },
+ 'Flexiones contra la pared':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Push-up.jpg',
+  muscles:'Pecho y tríceps',
+  reps:10,
+  steps:['Coloca las manos contra una pared.','Aléjate un poco de ella.','Flexiona los codos acercando el pecho.','Empuja para volver.'],
+  tips:'Mantén el cuerpo alineado.'
+ },
+ 'Plancha de rodillas':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Plank.jpg',
+  muscles:'Abdominales',
+  reps:1,
+  steps:['Apoya antebrazos y rodillas.','Mantén la espalda alineada.','Contrae el abdomen.','Respira sin contener el aire.'],
+  tips:'Evita hundir la zona lumbar.'
+ },
+ 'Rotaciones de brazos':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Arm_circles.jpg',
+  muscles:'Hombros',
+  reps:15,
+  steps:['Extiende los brazos lateralmente.','Haz círculos pequeños.','Aumenta gradualmente el movimiento.','Invierte la dirección.'],
+  tips:'No fuerces la articulación.'
+ },
+ 'Zancadas asistidas':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Lunge.jpg',
+  muscles:'Cuádriceps y glúteos',
+  reps:8,
+  steps:['Colócate de pie.','Da un paso hacia delante.','Flexiona ambas rodillas suavemente.','Regresa a la posición inicial.'],
+  tips:'Sujétate a una superficie estable si necesitas equilibrio.'
+ },
+ 'Elevación de talones':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Calf_raise.jpg',
+  muscles:'Gemelos',
+  reps:15,
+  steps:['Colócate de pie.','Eleva los talones lentamente.','Mantén la posición un instante.','Baja de forma controlada.'],
+  tips:'Puedes apoyarte en una pared para mantener el equilibrio.'
+ },
+ 'Marcha rápida en el sitio':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Marching_in_place.jpg',
+  muscles:'Piernas y resistencia cardiovascular',
+  reps:30,
+  steps:['Comienza caminando en el sitio.','Aumenta progresivamente el ritmo.','Mueve los brazos de forma natural.','Reduce el ritmo para terminar.'],
+  tips:'Adapta la velocidad a tu condición física.'
+ },
+ 'Jumping jacks de bajo impacto':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Jumping_jacks.jpg',
+  muscles:'Piernas y hombros',
+  reps:15,
+  steps:['Colócate de pie.','Da un paso lateral mientras elevas los brazos.','Regresa al centro.','Alterna ambos lados.'],
+  tips:'No necesitas saltar; mantén un pie apoyado.'
+ },
+ 'Paso lateral':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Side_step.jpg',
+  muscles:'Piernas y glúteos',
+  reps:20,
+  steps:['Colócate de pie.','Da un paso hacia un lado.','Acerca el otro pie.','Repite hacia el lado contrario.'],
+  tips:'Mantén las rodillas ligeramente flexionadas.'
+ },
+ 'Rodillas elevadas suaves':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/High_knees.jpg',
+  muscles:'Piernas y abdomen',
+  reps:20,
+  steps:['Colócate de pie.','Eleva una rodilla suavemente.','Alterna las piernas.','Mantén un ritmo cómodo.'],
+  tips:'No necesitas elevar demasiado las rodillas.'
+ },
+ 'Movilidad de hombros':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Arm_circles.jpg',
+  muscles:'Hombros',
+  reps:12,
+  steps:['Relaja los hombros.','Haz círculos pequeños con los brazos.','Aumenta gradualmente el movimiento.','Invierte la dirección.'],
+  tips:'Realiza movimientos suaves y sin dolor.'
+ },
+ 'Gato-vaca':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Cat_cow_pose.jpg',
+  muscles:'Espalda y zona central',
+  reps:10,
+  steps:['Colócate a cuatro apoyos.','Redondea suavemente la espalda.','Después lleva el pecho hacia delante.','Alterna ambos movimientos.'],
+  tips:'Coordina el movimiento con la respiración.'
+ },
+ 'Estiramiento de piernas suave':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Hamstring_stretch.jpg',
+  muscles:'Parte posterior de las piernas',
+  reps:1,
+  steps:['Colócate sentado o de pie.','Extiende una pierna cómodamente.','Inclínate ligeramente hacia delante.','Mantén sin rebotes.'],
+  tips:'No fuerces el estiramiento.'
+ },
+ 'Movilidad de cadera':{
+  image:'https://commons.wikimedia.org/wiki/Special:FilePath/Hip_mobility.jpg',
+  muscles:'Cadera y glúteos',
+  reps:10,
+  steps:['Colócate de pie.','Eleva una rodilla.','Realiza un círculo controlado con la cadera.','Cambia de lado.'],
+  tips:'Utiliza un apoyo si necesitas equilibrio.'
+ }
+};
+
 function generate(){
+ stopTimer();
+
  let list=exercises[$('type').value];
  let duration=Number($('duration').value);
+ let series=Number($('series').value);
+ let rest=Number($('rest').value);
  let time=Math.max(2,Math.floor(duration/list.length));
- $('workoutResult').innerHTML='<div class="card"><h3>Tu rutina FITSMART</h3><p class="result">Duración: '+duration+' minutos · Nivel: '+(profile?.level||'Principiante')+'</p>'+
- list.map((e,i)=>'<div class="exercise"><b>'+e+'</b><br><small>'+time+' minutos · Realiza el movimiento de forma controlada</small><br><button onclick="complete(this,'+time+')">✓ Completar ejercicio</button></div>').join('')+
- '<p class="result">Recuerda calentar antes y detenerte si sientes dolor.</p></div>';
+
+ $('workoutResult').innerHTML=
+ '<div class="card"><h3>Tu rutina FITSMART</h3>'+
+ '<p class="result">Duración: '+duration+' minutos · Nivel: '+(profile?.level||'Principiante')+'</p>'+
+ '<p class="result">Series: '+series+' · Descanso: '+rest+' segundos</p>'+
+ list.map((e,i)=>{
+  let d=details[e];
+  return `
+  <div class="exercise">
+   <h3>${e}</h3>
+   ${d ? `
+    <img src="${d.image}" alt="Referencia visual de ${e}"
+    onerror="this.style.display='none'">
+    <p><b>Músculos trabajados:</b> ${d.muscles}</p>
+    <h4>Cómo realizarlo</h4>
+    <ol>${d.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>
+    <p><b>Consejo:</b> ${d.tips}</p>
+   `:''}
+   <p><b>Series:</b> ${series}</p>
+   <p><b>Repeticiones:</b> ${d ? d.reps : 10}</p>
+   <div class="timer">
+    <div class="timer-status" id="status${i}">Preparado para comenzar</div>
+    <div class="timer-number" id="clock${i}">00:30</div>
+    <button onclick="startTimer(${i},30,'Ejercicio')">Iniciar ejercicio</button>
+    <button class="secondary" onclick="startTimer(${i},${rest},'Descanso')">Iniciar descanso</button>
+    <button class="secondary" onclick="pauseTimer()">Pausar</button>
+    <button class="secondary" onclick="resumeTimer()">Continuar</button>
+    <button class="secondary" onclick="stopTimer()">Reiniciar temporizador</button>
+   </div>
+   <button onclick="complete(this,${time})">✓ Completar ejercicio</button>
+  </div>`;
+ }).join('')+
+ '<p class="result">Calienta antes de entrenar y detente si sientes dolor.</p></div>';
+}
+
+function startTimer(id,seconds,type){
+ stopTimer();
+ timerRemaining=seconds;
+ timerRunning=true;
+ updateClock(id,type);
+
+ timerInterval=setInterval(()=>{
+  if(!timerRunning)return;
+  timerRemaining--;
+  updateClock(id,type);
+
+  if(timerRemaining<=0){
+   stopTimer();
+   $('status'+id).textContent='¡Tiempo terminado!';
+   alert(type==='Descanso'?'¡Descanso terminado!':'¡Tiempo de ejercicio terminado!');
+  }
+ },1000);
+}
+
+function updateClock(id,type){
+ let clock=$('clock'+id);
+ let status=$('status'+id);
+ if(!clock||!status)return;
+
+ let min=Math.floor(timerRemaining/60);
+ let sec=timerRemaining%60;
+ clock.textContent=String(min).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+ status.textContent=type+' · '+(timerRunning?'En marcha':'Pausado');
+}
+
+function pauseTimer(){
+ if(timerInterval)timerRunning=false;
+}
+
+function resumeTimer(){
+ if(timerInterval)timerRunning=true;
+}
+
+function stopTimer(){
+ if(timerInterval)clearInterval(timerInterval);
+ timerInterval=null;
+ timerRunning=false;
+ timerRemaining=0;
 }
 
 function complete(btn,time){
  if(btn.disabled)return;
  btn.disabled=true;
  btn.textContent='✓ Completado';
+
  stats.done++;
  stats.minutes+=time;
+
  if(stats.done===1||stats.done%5===0)stats.days++;
+
  localStorage.setItem('fitstats',JSON.stringify(stats));
  update();
 }
@@ -211,8 +484,9 @@ function resetProgress(){
   localStorage.setItem('fitstats',JSON.stringify(stats));
   update();
  }
- update();
 }
+
+update();
 </script>
 </body>
 </html>
