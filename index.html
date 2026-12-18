@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -146,6 +147,7 @@ footer{text-align:center;color:#839488;font-size:12px;padding:25px}
 const $=id=>document.getElementById(id);
 let stats=JSON.parse(localStorage.getItem('fitstats')||'{"done":0,"minutes":0,"days":0}');
 let profile=JSON.parse(localStorage.getItem('fitprofile')||'null');
+
 function update(){
  $('done').textContent=stats.done;
  $('days').textContent=stats.days;
@@ -155,12 +157,14 @@ function update(){
  $('bar').style.width=p+'%';
  $('percent').textContent=p+'% del objetivo semanal';
 }
+
 function show(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  $(id).classList.add('active');
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
  btn.classList.add('active');
 }
+
 function saveProfile(){
  let p={name:$('name').value,age:$('age').value,weight:$('weight').value,height:$('height').value,goal:$('goal').value,level:$('level').value,frequency:$('frequency').value};
  if(!p.name||!p.age||!p.weight||!p.height){alert('Completa los datos principales');return}
@@ -168,9 +172,11 @@ function saveProfile(){
  profile=p;
  $('profileMessage').textContent='✓ Perfil guardado correctamente.';
 }
+
 if(profile){
  ['name','age','weight','height','goal','level','frequency'].forEach(k=>{if(profile[k])$(k).value=profile[k]});
 }
+
 const exercises={
  full:['Sentadillas','Flexiones adaptadas','Puente de glúteos','Plancha','Marcha en el sitio'],
  upper:['Flexiones adaptadas','Flexiones contra la pared','Plancha de rodillas','Rotaciones de brazos'],
@@ -178,6 +184,7 @@ const exercises={
  cardio:['Marcha rápida en el sitio','Jumping jacks de bajo impacto','Paso lateral','Rodillas elevadas suaves'],
  mobility:['Movilidad de hombros','Gato-vaca','Estiramiento de piernas suave','Movilidad de cadera']
 };
+
 function generate(){
  let list=exercises[$('type').value];
  let duration=Number($('duration').value);
@@ -186,19 +193,26 @@ function generate(){
  list.map((e,i)=>'<div class="exercise"><b>'+e+'</b><br><small>'+time+' minutos · Realiza el movimiento de forma controlada</small><br><button onclick="complete(this,'+time+')">✓ Completar ejercicio</button></div>').join('')+
  '<p class="result">Recuerda calentar antes y detenerte si sientes dolor.</p></div>';
 }
+
 function complete(btn,time){
  if(btn.disabled)return;
- btn.disabled=true;btn.textContent='✓ Completado';
- stats.done++;stats.minutes+=time;
+ btn.disabled=true;
+ btn.textContent='✓ Completado';
+ stats.done++;
+ stats.minutes+=time;
  if(stats.done===1||stats.done%5===0)stats.days++;
- localStorage.setItem('fitstats',JSON.stringify(stats));update();
+ localStorage.setItem('fitstats',JSON.stringify(stats));
+ update();
 }
+
 function resetProgress(){
  if(confirm('¿Quieres reiniciar tus estadísticas?')){
- stats={done:0,minutes:0,days:0};
- localStorage.setItem('fitstats',JSON.stringify(stats));update();
+  stats={done:0,minutes:0,days:0};
+  localStorage.setItem('fitstats',JSON.stringify(stats));
+  update();
  }
-update();
+ update();
+}
 </script>
 </body>
 </html>
